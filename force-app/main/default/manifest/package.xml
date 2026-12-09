@@ -1,8 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
-        <name>ApexClass</name>
-        <members>HelloWorldClass</members>
+        <members>Order__c</members>
+        <members>Order_Item__c</members>
+        <name>CustomObject</name>
     </types>
-    <version>68.0</version>
+    <types>
+        <members>OrderController</members>
+        <members>OrderControllerTest</members>
+        <members>OrderSelector</members>
+        <members>OrderService</members>
+        <members>OrderTriggerHandler</members>
+        <members>OrderTriggerHandlerTest</members>
+        <members>TestDataFactory</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>OrderTrigger</members>
+        <name>ApexTrigger</name>
+    </types>
+    <types>
+        <members>orderList</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>Order_Manager</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>61.0</version>
 </Package>

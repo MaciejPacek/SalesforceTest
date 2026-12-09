@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Orders" icon-name="standard:orders">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={orders}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={orders}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
