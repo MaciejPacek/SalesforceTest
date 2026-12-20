@@ -10,6 +10,15 @@ public with sharing class OrderController {
     }
 
     @AuraEnabled(cacheable=true)
+    public static List<Shipment__c> getShipments(Id orderId) {
+        try {
+            return ShipmentSelector.selectByOrderId(orderId);
+        } catch (Exception e) {
+            throw new AuraHandledException('Unable to load shipments: ' + e.getMessage());
+        }
+    }
+
+    @AuraEnabled(cacheable=true)
     public static Decimal previewDiscount(Decimal total, Integer itemCount) {
         Decimal discount = 0;
         if (total != null) {

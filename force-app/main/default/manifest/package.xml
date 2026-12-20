@@ -1,21 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
+        <members>Integration_Log__c</members>
         <members>Order__c</members>
         <members>Order_Item__c</members>
+        <members>Product__c</members>
+        <members>Return_Request__c</members>
+        <members>Shipment__c</members>
         <name>CustomObject</name>
     </types>
     <types>
+        <members>AccountService</members>
+        <members>AccountServiceTest</members>
+        <members>IntegrationLogService</members>
+        <members>IntegrationLogServiceTest</members>
+        <members>OpportunityFollowUpService</members>
+        <members>OpportunityFollowUpServiceTest</members>
         <members>OrderController</members>
         <members>OrderControllerTest</members>
+        <members>OrderItemTriggerHandler</members>
+        <members>OrderItemTriggerTest</members>
         <members>OrderSelector</members>
         <members>OrderService</members>
         <members>OrderTriggerHandler</members>
         <members>OrderTriggerHandlerTest</members>
+        <members>ProductController</members>
+        <members>ProductControllerTest</members>
+        <members>ProductSelector</members>
+        <members>ShipmentSelector</members>
         <members>TestDataFactory</members>
         <name>ApexClass</name>
     </types>
     <types>
+        <members>OpportunityTrigger</members>
+        <members>OrderItemTrigger</members>
         <members>OrderTrigger</members>
         <name>ApexTrigger</name>
     </types>
