@@ -40,6 +40,7 @@ public with sharing class OrderService {
 
     /**
      * Recalculates Total_Amount__c and Item_Count__c for the given orders.
+     * Orders that no longer exist (for example deleted in the same transaction) are skipped.
      */
     public static void recalculateTotals(Set<Id> orderIds) {
         if (orderIds == null || orderIds.isEmpty()) {
@@ -54,16 +55,18 @@ public with sharing class OrderService {
         }
 
         List<Order__c> ordersToUpdate = new List<Order__c>();
-        for (Id orderId : orderIds) {
-            List<Order_Item__c> items = itemsByOrder.containsKey(orderId)
-                ? itemsByOrder.get(orderId)
+        for (Order__c order : OrderSelector.selectByIds(orderIds)) {
+            List<Order_Item__c> items = itemsByOrder.containsKey(order.Id)
+                ? itemsByOrder.get(order.Id)
                 : new List<Order_Item__c>();
             ordersToUpdate.add(new Order__c(
-                Id = orderId,
+                Id = order.Id,
                 Total_Amount__c = calculateTotal(items),
                 Item_Count__c = items.size()
             ));
         }
-        update ordersToUpdate;
+        if (!ordersToUpdate.isEmpty()) {
+            update ordersToUpdate;
+        }
     }
 }
